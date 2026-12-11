@@ -1,7 +1,20 @@
+#!/usr/bin/env python3
+"""Print one funny one-line excuse for being late to /output/entry.txt."""
 import os
 
-os.makedirs("/output", exist_ok=True)
-line = "My fridge texted my boss that I was 'unavailable due to a snack-related incident' and he believed it."
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(line + "\n")
-os.chmod("/output/entry.txt", 0o644)
+EXCUSE = (
+    "My neighbor's 6-year-old, Wren, hid my car keys in her toy oven "
+    "and charged me two cookies to preheat them back out."
+)
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    path = "/output/entry.txt"
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(EXCUSE + "\n")
+    os.chmod(path, 0o644)
+
+
+if __name__ == "__main__":
+    main()
